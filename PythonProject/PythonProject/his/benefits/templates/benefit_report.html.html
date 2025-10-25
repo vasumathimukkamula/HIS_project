@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Benefit Report</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        h2, h3 { color: #2c3e50; }
+        p { margin: 5px 0; }
+        .section { margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <h2>Benefit Eligibility Report</h2>
+
+    <div class="section">
+        <p><strong>Name:</strong> {{ citizen.name }}</p>
+        <p><strong>Email:</strong> {{ citizen.email }}</p>
+        <p><strong>Phone:</strong> {{ citizen.phone }}</p>
+        <p><strong>Income:</strong> ${{ citizen.income }}</p>
+        <p><strong>Age:</strong> {{ citizen.age }}</p>
+        <p><strong>Children:</strong> {{ citizen.children_count }}</p>
+        <p><strong>Plan:</strong> {{ plan.name }}</p>
+    </div>
+
+    <div class="section">
+        <h3>Eligibility Result:</h3>
+        <pre>{{ message }}</pre>
+    </div>
+
+    {% if benefit %}
+    <div class="section">
+        <h3>Benefit Information:</h3>
+        <p><strong>Amount:</strong> ${{ benefit.amount|stringformat:".2f" }}</p>
+        <p><strong>Description:</strong> {{ benefit.description }}</p>
+    </div>
+    {% endif %}
+</body>
+</html>

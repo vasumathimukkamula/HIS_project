@@ -1,0 +1,24 @@
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body { font-family: Arial; font-size: 12px; }
+        h2 { color: #2e6c80; }
+    </style>
+</head>
+<body>
+    <h2>Eligibility Report</h2>
+    <p><strong>Name:</strong> {{ citizen.name }}</p>
+    <p><strong>Email:</strong> {{ citizen.email }}</p>
+    <p><strong>Phone:</strong> {{ citizen.phone }}</p>
+    <p><strong>Age:</strong> {{ citizen.age }}</p>
+    <p><strong>Income:</strong> {{ citizen.income }}</p>
+    <p><strong>Children:</strong> {{ citizen.children_count }}</p>
+    <hr>
+    <p><strong>Plan Applied:</strong> {{ plan.name }}</p>
+    <p><strong>Reason:</strong> {{ message }}</p>
+    <p><strong>Status:</strong> {% if eligible %}✅ Eligible{% else %}❌ Not Eligible{% endif %}</p>
+</body>
+</html>
